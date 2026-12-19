@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale with Proof</title>
+<meta name="claude:search" content="A one-page performance marketing portfolio with a hero, an about section with three areas of expertise and contact buttons, and a five-stage performance framework drawn as a roadmap. Each stage opens its own page with methods, tools and deliverables, plus a cases page. Deep navy bands alternating with white and pale blue, with sky blue accents and serif headings, like a personal landing page or growth marketing playbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--deep:#f1f5fb;--sky:#1d5bd6;--pink:#0a2540;--onp:#fff;--ink:#0a2540;--soft:#4a5d75;--line:#b9c4d3;--serif:"Instrument Serif",Georgia,serif}
+.dark{--bg:#0a2540;--deep:#0e2f50;--ink:#fff;--soft:#b6c6da;--line:#21496f;--sky:#8fd3ff;--pink:#8fd3ff;--onp:#0a2540;background:var(--bg);color:var(--ink)}
+.tint{--bg:#e8f1fc;--deep:#dbe8f8;--ink:#0a2540;--soft:#41566f;--line:#a9bcd6;--sky:#1d5bd6;--pink:#0a2540;--onp:#fff;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:600}h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.8vw,56px)}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);max-width:62ch;font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;border-bottom:1px solid transparent;border-radius:0;text-decoration:none;font-size:15px;font-weight:500;background:none;color:var(--ink);transition:.2s}
+.btn:hover,.btn:focus-visible{color:var(--sky);border-bottom-color:currentColor}
+.btn.pri{color:var(--sky)}
+.btn.pri:hover,.btn.pri:focus-visible{color:var(--ink)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.note{font-size:13px;color:var(--soft)}
+[data-view]{display:none}[data-view].on{display:block}
+.anim .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.anim .rv.l{transform:translateX(-56px)}
+.anim .rv.r{transform:translateX(48px);transition-duration:.6s}
+.anim .rv.in{opacity:1;transform:none}
+.anim .gl{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.75,0,.2,1)}
+.anim .gl.in{clip-path:inset(0 0 0 0)}
+.anim .gl .n{display:inline-block;transform:translateY(-40px);transition:transform .9s cubic-bezier(.75,0,.2,1)}
+.anim .gl.in .n{transform:none}
+.anim .road::before{transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
+.anim .road.in::before{transform:scaleX(1)}
+@media(max-width:960px){.anim .road::before{transform:scaleY(0);transform-origin:top}.anim .road.in::before{transform:scaleY(1)}}
+.anim .chart .ln{transition:stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1) .4s}
+.anim .chart .ar{opacity:0;transition:opacity 1s ease 1.6s}
+.anim .chart.in .ar{opacity:1}
+.proof .wrap>div>div{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(10,37,64,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:none}
+nav .logo{font-family:var(--serif);text-decoration:none;font-size:24px;white-space:nowrap}
+nav .logo b{color:var(--pink)}
+nav ul{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.dd{position:relative}
+.sub{position:absolute;top:calc(100% + 8px);right:0;width:300px;display:none;flex-direction:column;align-items:stretch!important;gap:2px!important;padding:8px!important;background:var(--deep);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.sub::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.dd:hover .sub,.dd:focus-within .sub{display:flex}
+.sub a{display:grid!important;grid-template-columns:28px minmax(0,1fr);align-items:baseline;white-space:normal!important}
+.sub a b{font-family:var(--serif);font-weight:400;font-size:18px;color:var(--sky)}
+.sub a:hover{background:var(--bg)}
+nav ul a:not(.btn){display:block;padding:10px 12px;text-decoration:none;color:var(--soft);font-size:15px;white-space:nowrap;border-radius:8px}
+nav ul a:not(.btn):hover{color:var(--ink)}
+nav .cta{font-size:15px;margin-left:8px}
+nav .hm{display:none}
+body.away nav .hm{display:block}
+nav ul a.home-btn{padding:6px 14px;border-radius:999px;background:rgba(143,211,255,.14);color:#fff;font-size:14px;margin-right:8px}
+nav ul a.home-btn:hover,nav ul a.home-btn:focus-visible{background:rgba(143,211,255,.26);color:#fff}
+@media(max-width:720px){nav ul li.hide-s{display:none}}
+</style>
+<nav class="dark">
+  <div class="wrap">
+    <a class="logo" href="#home">Scale with Proof<b>.</b></a>
+    <ul>
+      <li class="hm"><a class="home-btn" href="#home">← back to home</a></li>
+      <li class="hide-s"><a href="#about">About</a></li>
+      <li class="dd"><a href="#framework" aria-haspopup="true">Framework ▾</a><ul class="sub" id="navsub"></ul></li>
+      <li class="hide-s"><a href="#cases">Cases</a></li>
+      <li><a class="btn pri cta" href="#contact">contact →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<main data-view="home">
+
+<style>
+.hero{background:var(--bg);padding-top:clamp(40px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .kicker{color:var(--sky);font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(60px,9.4vw,128px);letter-spacing:-.02em;margin-bottom:40px;line-height:.95}
+.hero h1 em{color:var(--pink)}
+.hero .lead{margin-bottom:14px}.hero .lead+.ctas{margin-top:28px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:8px 32px}
+.chart{background:var(--deep);border:1px solid #3d6b95;border-radius:20px;padding:20px 20px 12px}
+.chart svg{display:block;width:100%;height:auto}
+.chart .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin-bottom:8px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero dark" id="home">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Kaio Setin · Performance &amp; Growth Marketing</p>
+      <h1>Scale <em>with proof.</em></h1>
+      <p class="lead">More new users at a stable cost per acquisition, with high-LTV customers.</p>
+      <p class="lead">Growth that scales on real incrementality, proven by lift tests and multi-touch attribution, not by platform-reported numbers.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#framework">see the framework →</a>
+        <a class="btn" href="#contact">get in touch →</a>
+      </div>
+    </div>
+    <figure class="chart" aria-label="Illustration: new users rising while cost per acquisition stays flat">
+      <div class="cap"><span>The goal, in one picture</span></div>
+      <svg viewBox="0 0 610 330" role="img">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".35"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g stroke="#2d5a85" stroke-width="1">
+          <line x1="20" y1="60" x2="500" y2="60"/><line x1="20" y1="130" x2="500" y2="130"/><line x1="20" y1="200" x2="500" y2="200"/><line x1="20" y1="270" x2="500" y2="270"/>
+        </g>
+        <path class="ar" d="M20 262 C90 255 130 240 180 222 S270 180 320 150 S420 82 500 52 L500 270 L20 270Z" fill="url(#g1)"/>
+        <path class="ln" d="M20 262 C90 255 130 240 180 222 S270 180 320 150 S420 82 500 52" fill="none" stroke="#8fd3ff" stroke-width="4" stroke-linecap="round"/>
+        <path class="ln2" d="M20 214 C80 205 120 222 180 212 S280 205 330 212 S430 204 500 208" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+        <circle cx="500" cy="52" r="7" fill="#8fd3ff"/><circle cx="500" cy="208" r="7" fill="#ffffff"/>
+        <text x="516" y="58" fill="#8fd3ff" font-size="17" font-weight="600">New users ↑</text>
+        <text x="516" y="214" fill="#ffffff" font-size="17" font-weight="600">CAC stable</text>
+        <g fill="#8aa3c0" font-size="13"><text x="20" y="300">Q1</text><text x="180" y="300">Q2</text><text x="330" y="300">Q3</text><text x="480" y="300">Q4</text></g>
+        <g font-size="12" fill="#b6c6da">
+          <rect x="196" y="150" rx="6" width="86" height="24" fill="#0a2540" stroke="#2d5a85"/><text x="239" y="166" text-anchor="middle">Lift test ✓</text>
+          <rect x="318" y="100" rx="6" width="96" height="24" fill="#0a2540" stroke="#2d5a85"/><text x="366" y="116" text-anchor="middle">Budget shift</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<style>
+.proof{border:0;padding-block:28px}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.proof .wrap>div{padding:4px 24px;border-left:1px solid var(--line)}
+.proof .wrap>div:first-child{border-left:0;padding-left:0}
+.proof .wrap>div>div{font-weight:700;font-size:clamp(34px,4.2vw,50px);letter-spacing:-.02em;color:var(--pink);line-height:1.1;margin-bottom:4px}
+.proof span{color:var(--soft);font-size:15px;font-family:"Instrument Sans",system-ui,sans-serif}
+@media(max-width:720px){.proof .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.proof .wrap>div:nth-child(odd){border-left:0;padding-left:0}}
+</style>
+<section class="band proof tint" aria-label="Results">
+  <div class="wrap" id="proof"></div>
+</section>
+
+<style>
+.about{padding-top:clamp(36px,4vw,56px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.photo{margin:0;border-radius:24px;aspect-ratio:4/5;align-self:start;overflow:hidden;background:var(--deep)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.about h2{margin-bottom:20px}
+.about .lead{margin-bottom:28px}
+.exp{display:grid;gap:0;margin-bottom:32px;border-top:1px solid var(--line)}
+.exp article{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.exp .n{font-family:var(--serif);font-size:40px;color:var(--sky);line-height:1}
+.exp h3{font-size:22px;margin-bottom:6px}
+.exp p{color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px}
+.clink{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:.2s}
+.clink svg{width:17px;height:17px;flex:none;color:var(--sky)}
+.clink:hover,.clink:focus-visible{color:var(--sky);border-bottom-color:currentColor}
+@media(max-width:860px){.about{padding-top:clamp(36px,4vw,56px)}
+.about .wrap{grid-template-columns:minmax(0,1fr)}.photo{max-width:340px}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap">
+    <figure class="photo"><img src="kaio.webp" alt="Kaio Setin standing in a training space" width="640" height="800"></figure>
+    <div>
+      <h2>About me</h2>
+      <p class="lead">I'm Kaio Setin Palandi, a performance and growth marketer based in Brazil who treats growth as a science. I plan, buy and measure acquisition across channels, and I judge every euro, dollar or real by the incremental customers it brings, not by the conversions a platform claims.</p>
+      <div class="exp">
+        <article><div class="n">1</div><div><h3>Acquisition &amp; Retention Engine</h3><p>Media buying across Google, Meta, TikTok and TikTok Shop, plus SEO strategy, content and UGC, working as one engine that brings new users at a stable CAC and keeps them coming back.</p></div></article>
+        <article><div class="n">2</div><div><h3>Growth</h3><p>Lifecycle and CRM, cohort analysis, CAC payback and LTV-based bidding, with CRO across the funnel, so volume grows with customers worth keeping.</p></div></article>
+        <article><div class="n">3</div><div><h3>Marketing Science</h3><p>Incrementality, lift tests, holdouts and multi-touch attribution to prove what really drives results and where the next budget should go.</p></div></article>
+      </div>
+      <div class="links" id="links1"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fw{background:var(--bg);padding-bottom:clamp(40px,5vw,72px)}
+.fw h2{margin-bottom:16px}
+.fw .lead{margin-bottom:clamp(32px,5vw,56px)}
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;list-style:none;margin:0;padding:0}
+.road::before{content:"";position:absolute;top:27px;left:28px;right:28px;height:2px;background:linear-gradient(90deg,var(--sky),var(--pink))}
+.road a{display:flex;flex-direction:column;gap:12px;height:100%;text-decoration:none;position:relative}
+.road .dot{width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid var(--sky);display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:var(--pink);transition:.2s}
+.road .card{flex:1;display:flex;flex-direction:column;background:var(--deep);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.2s}
+.road h3{font-size:19px;margin-bottom:10px;min-height:2.1em}
+.road p{color:var(--soft);font-size:15px;line-height:1.5}
+.road .go{display:block;margin-top:auto;padding-top:16px;color:var(--sky);font-weight:600;font-size:15px}
+.road a:hover .card,.road a:focus-visible .card{border-color:var(--sky);transform:translateY(-3px)}
+.road a:hover .dot{background:var(--pink);border-color:var(--pink);color:var(--onp)}
+.loop{display:flex;align-items:center;gap:10px;margin-top:28px;color:var(--soft);font-size:15px;line-height:1.4}
+.loop svg{flex:none;width:18px;height:18px;color:var(--sky)}
+@media(max-width:960px){.road h3{min-height:0}.road{grid-template-columns:minmax(0,1fr)}.road::before{top:28px;bottom:28px;left:27px;right:auto;width:2px;height:auto;background:linear-gradient(var(--sky),var(--pink))}.road a{flex-direction:row;align-items:flex-start}.road .dot{flex:none}}
+</style>
+<section class="band fw dark" id="framework">
+  <div class="wrap">
+    <h2>A five-stage performance framework</h2>
+    <p class="lead">This is how I take a business from diagnosis to measured growth. Each stage has its own page with the methods, tools and deliverables behind it.</p>
+    <ol class="road" id="road"></ol>
+    <p class="loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg>It's a loop: what Measurement &amp; Intelligence learns feeds the next round of Research &amp; Challenge.</p>
+  </div>
+</section>
+
+<style>
+.cases-teaser{padding-block:clamp(36px,4.5vw,64px)}
+.cases-teaser .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cases-teaser .lead{margin-top:14px}
+</style>
+<section class="band cases-teaser">
+  <div class="wrap">
+    <div><h2>Cases</h2><p class="lead">The framework applied to real accounts: the challenge, the stages that mattered and the measured result.</p></div>
+    <a class="btn pri" href="#cases">view cases →</a>
+  </div>
+</section>
+</main>
+
+<!-- ================= STAGE PAGES (rendered) ================= -->
+<style>
+.stage-hero{background:var(--bg)}
+.back{display:inline-block;color:var(--soft);text-decoration:none;margin-bottom:28px;font-size:15px;padding:10px 0}
+.back:hover{color:var(--ink)}
+.stage-hero .num{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2px solid var(--sky);font-family:var(--serif);font-size:30px;color:var(--pink);margin-bottom:22px}
+.stage-hero h1{font-size:clamp(46px,7vw,92px);margin-bottom:20px}
+.steps{display:flex;gap:8px;margin-top:32px;flex-wrap:wrap}
+.steps a{flex:1 1 120px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-size:14px;color:var(--soft)}
+.steps a.cur{border-color:var(--pink);color:var(--onp);background:var(--pink)}
+.sbody .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.sbody h2{font-size:36px;margin-bottom:20px}
+.items{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.items li{padding:18px 0;border-bottom:1px solid var(--line)}
+.items b{display:block;font-size:19px;margin-bottom:4px}
+.items span{color:var(--soft)}
+.side>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.side h3{font-size:18px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 12px;border-radius:999px;background:var(--deep);border:1px solid var(--line);font-size:14px}
+.side ul{margin:0;padding-left:20px;color:var(--soft)}
+.side li{margin-bottom:6px}
+.applied{border-color:var(--pink)!important}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px;margin-top:8px}
+@media(max-width:860px){.sbody .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="stages"></div>
+
+<!-- ================= CASES ================= -->
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:36px}
+.case{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.case .tag{color:var(--sky);font-size:14px;font-weight:600}
+.case h3{font-family:var(--serif);font-weight:400;font-size:30px}
+.case dl{margin:0;display:grid;gap:10px}
+.case dt{font-weight:600;font-size:15px}
+.case dd{margin:0;color:var(--soft);font-size:15px}
+.case .res{margin-top:auto;display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.case .res b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;color:var(--pink)}
+.case .res span{font-size:13px;color:var(--soft)}
+.case .st{display:flex;gap:6px;flex-wrap:wrap}
+.case .st a{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none}
+</style>
+<main data-view="cases">
+  <section class="band stage-hero dark">
+    <div class="wrap">
+      <a class="back" href="#framework">← Back to the framework</a>
+      <h1>Cases</h1>
+      <p class="lead">Each case follows the same structure: the context, the challenge, the framework stages that made the difference, and the measured result.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <p class="note">Template cards: replace with your own cases and numbers.</p>
+      <div class="cgrid" id="cgrid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= CONTACT / FOOTER ================= -->
+<style>
+footer{background:var(--bg)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+footer h2{font-size:clamp(36px,5.6vw,68px);margin-bottom:16px}
+footer p{max-width:46ch;font-size:18px}
+footer .det{margin-top:20px;font-size:15px;opacity:.9;line-height:1.8}
+footer .bottom{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer :focus-visible{outline-color:var(--ink)}
+@media(max-width:860px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band dark" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk growth.</h2>
+      <p>Open to Head of Marketing, Head of Growth, Performance Marketing, Paid Media and Marketing Science roles, with companies and teams around the world.</p>
+    </div>
+    <div>
+      <div class="links" id="links2"></div>
+      <div class="det">kaio.setin@gmail.com<br>+55 11 99212-9653<br>linkedin.com/in/kaio-setin</div>
+    </div>
+  </div>
+  <div class="wrap bottom" style="display:flex"><span>© 2026 Kaio Setin</span><a href="#home" style="text-decoration:none">Back to top ↑</a></div>
+</footer>
+
+<script>
+{
+const ic={
+  li:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.54h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.07c0-1.21-.02-2.77-1.69-2.77-1.69 0-1.95 1.32-1.95 2.68V21h-4V9.75Z"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.06.9.92-2.98-.2-.31a8.2 8.2 0 1 1 6.82 3.72Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></svg>',
+  cv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>'
+};
+const contacts=[
+  {t:"linkedin",i:"li",h:"https://www.linkedin.com/in/kaio-setin/"},
+  {t:"whatsapp",i:"wa",h:"https://wa.me/5511992129653?text="+encodeURIComponent("Hi Kaio, I saw your portfolio and would like to talk.")},
+  {t:"download cv",i:"cv",h:"#contact",cv:1}
+];
+const linkHTML=()=>contacts.map(c=>`<a class="clink" href="${c.h}"${c.h.startsWith('http')?' target="_blank" rel="noopener"':''}${c.cv?' title="Add your CV file to enable this"':''}>${ic[c.i]}${c.t}</a>`).join('');
+document.getElementById('links1').innerHTML=linkHTML();
+document.getElementById('links2').innerHTML=linkHTML();
+
+const proof=[["$100M+","invested in paid media"],["−33%","lower CAC"],["+38%","more new users"],["20+","Marketing Science projects"]];
+document.getElementById('proof').innerHTML=proof.map(([v,l])=>`<div><div>${v}</div><span>${l}</span></div>`).join('');
+
+const S=[
+ {id:"research",name:"Research & Challenge",short:"Study the business, its customers and its numbers, then define the real challenge.",
+  intro:"Before touching an account, I need to understand how the business makes money and what is actually holding growth back. This stage turns a vague brief (\"we need more sales\") into a clear challenge with a baseline.",
+  items:[["Business and unit economics","CAC, LTV, payback period and margin by product, so growth targets are set in money, not in clicks."],["Account and tracking audit","Structure, bidding, spend distribution, wasted spend and how reliable the conversion data really is."],["Market and demand","Search demand, seasonality, competitors' ads and share of voice."],["Customer and funnel","Where users come from, where they drop off, and which cohorts turn into high-value customers."],["Challenge definition","One north-star metric, the constraints (budget, CAC ceiling, capacity) and the baseline to beat."]],
+  tools:["GA4","Google Ads","Meta Ads Manager","Meta Ad Library","Google Trends","Semrush","BigQuery","HubSpot"],
+  out:["Diagnosis document","Challenge statement and north-star metric","Baseline KPIs","Opportunity list"]},
+ {id:"strategy",name:"Strategy Book",short:"A map of the strategies that fit this client, prioritised by impact and effort.",
+  intro:"The Strategy Book is a library of plays I can combine for each challenge. Not every play fits every business: the research decides which ones go into the plan and in what order.",
+  items:[["Channel and funnel mix","How budget splits across search, social, video and retargeting, and between prospecting and conversion."],["Bidding strategy","Manual versus automated bidding, tCPA and tROAS, and value-based bidding fed with LTV or lead quality."],["Audience and creative","Segments, signals and the creative angles to test for each stage of the funnel."],["Budget allocation","Moving money by marginal CAC, not average CAC, so each extra real goes where it returns most."],["Growth plays","Landing pages, offers, CRO and lifecycle moves that lift conversion beyond media."]],
+  tools:["Media plan","KPI tree","Impact × effort matrix","Forecasting model"],
+  out:["Prioritised strategy map","Media plan and budget split","KPI tree","90-day roadmap"]},
+ {id:"tracking",name:"Tracking Foundation",short:"GTM, server-side tagging, Conversions API and CRM integration: clean signals first.",
+  intro:"Ad platforms optimise toward the signals they receive. If those signals are missing, duplicated or blind to revenue, the algorithm learns the wrong thing. This stage makes the data trustworthy.",
+  items:[["Measurement plan","Which events matter, how they are named and what value each one carries."],["Google Tag Manager","Web container, data layer and a tagging spec that the dev team can follow."],["Server-side tagging","Server-side GTM for resilience to browser limits and better data control."],["Conversions API and Enhanced Conversions","Meta CAPI and Google Enhanced Conversions with proper deduplication."],["CRM integration","HubSpot (or another CRM) sending lead stages and revenue back to the ad platforms through offline conversions."],["Consent","Consent Mode v2 and LGPD/GDPR-compliant collection."]],
+  tools:["Google Tag Manager","Server-side GTM","Meta CAPI","Enhanced Conversions","HubSpot","GA4","Consent Mode v2"],
+  out:["Measurement plan","Tagging specification","QA checklist","CRM-to-ads integration"]},
+ {id:"activation",name:"Activation & Optimization",short:"The working method: paid media routines, SEO, a CRO test roadmap and team rituals.",
+  intro:"Strategy only matters if it runs well every day. This stage is the operating rhythm: what gets checked daily, optimised weekly and reviewed monthly, across paid media, SEO and CRO.",
+  items:[["Paid media routine","Daily pacing and anomaly checks, weekly optimisation of bids, budgets and creatives, monthly structure review."],["SEO workflow","Technical health, keyword clusters and content briefs tied to business demand."],["CRO test roadmap","Hypothesis, ICE score, test, learn: a backlog that runs continuously, not one test at a time."],["Creative testing","A steady system for testing angles and formats, with clear rules to scale or cut."],["Rituals","Dailies, weekly business reviews and monthly planning, so the team and the client stay aligned."]],
+  tools:["Google Ads","Meta Ads","Search Console","Hotjar / Clarity","VWO / Optimizely","Notion","Slack"],
+  out:["Optimisation playbooks","Test backlog","Rituals calendar","Change log"]},
+ {id:"measurement",name:"Measurement & Intelligence",short:"Reports, incrementality, lift tests and attribution: proof of what really works.",
+  intro:"This is where performance turns into evidence. Dashboards show what happened; incrementality and attribution show what caused it, and that answer drives the next budget decision.",
+  items:[["Reporting","One source of truth: dashboards by audience, from daily operations to the board."],["Incrementality","Geo lift tests, conversion lift studies and holdouts to measure what each channel truly adds."],["Attribution","Multi-touch attribution and Marketing Mix Modelling, each used for the question it answers best."],["Insights to action","Budget reallocation, new hypotheses and a log of everything learned."],["Back to the start","What we learn here opens the next round of Research & Challenge."]],
+  tools:["Looker Studio","BigQuery","GA4","Meta Conversion Lift","Google geo experiments","Robyn / Meridian (MMM)","Python / SQL"],
+  out:["Reporting suite","Lift test results log","Attribution model","Budget reallocation recommendations"]}
+];
+
+document.getElementById('navsub').innerHTML=S.map((s,i)=>`<li><a href="#${s.id}"><b>${i+1}</b><span>${s.name}</span></a></li>`).join('');
+document.getElementById('road').innerHTML=S.map((s,i)=>`<li><a href="#${s.id}"><span class="dot">${i+1}</span><span class="card"><h3>${s.name}</h3><p>${s.short}</p><span class="go">Open stage →</span></span></a></li>`).join('');
+
+document.getElementById('stages').innerHTML=S.map((s,i)=>{
+  const prev=S[i-1],next=S[i+1];
+  return `<main data-view="${s.id}">
+  <section class="band stage-hero dark"><div class="wrap">
+    <a class="back" href="#framework">← Back to the framework</a><br>
+    <span class="num">${i+1}</span>
+    <h1>${s.name}</h1>
+    <p class="lead">${s.intro}</p>
+    <nav class="steps" aria-label="Stages" style="position:static;background:none;border:0;backdrop-filter:none">${S.map((x,j)=>`<a href="#${x.id}"${j===i?' class="cur" aria-current="page"':''}>${j+1}. ${x.name}</a>`).join('')}</nav>
+  </div></section>
+  <section class="band sbody"><div class="wrap">
+    <div><h2>What happens here</h2><ul class="items">${s.items.map(([b,t])=>`<li><b>${b}</b><span>${t}</span></li>`).join('')}</ul></div>
+    <aside class="side">
+      <div><h3>Tools</h3><div class="chips">${s.tools.map(t=>`<span>${t}</span>`).join('')}</div></div>
+      <div><h3>Deliverables</h3><ul>${s.out.map(o=>`<li>${o}</li>`).join('')}</ul></div>
+      <div class="applied"><h3>Applied in</h3><p style="color:var(--soft);font-size:15px;margin-bottom:14px">Link the case where this stage made the difference.</p><a class="btn pri" href="#cases">see cases →</a></div>
+    </aside>
+  </div>
+  <div class="wrap pn">${prev?`<a class="btn" href="#${prev.id}">← ${prev.name.toLowerCase()}</a>`:'<span></span>'}${next?`<a class="btn pri" href="#${next.id}">${next.name.toLowerCase()} →</a>`:`<a class="btn pri" href="#cases">see the cases →</a>`}</div>
+  </section></main>`}).join('');
+
+const C=[
+ {tag:"E-commerce · Template",h:"Scaling new customers without raising CAC",ctx:"Describe the company, the market and the starting point.",ch:"What was blocking growth, in one or two lines.",ap:"Which plays you used and why.",st:[1,3,5]},
+ {tag:"SaaS / B2B · Template",h:"Connecting HubSpot pipeline to paid media",ctx:"Describe the company, the market and the starting point.",ch:"What was blocking growth, in one or two lines.",ap:"Which plays you used and why.",st:[3,4,5]},
+ {tag:"App · Template",h:"Proving incrementality with a geo lift test",ctx:"Describe the company, the market and the starting point.",ch:"What was blocking growth, in one or two lines.",ap:"Which plays you used and why.",st:[2,5]}
+];
+document.getElementById('cgrid').innerHTML=C.map(c=>`<article class="case"><span class="tag">${c.tag}</span><h3>${c.h}</h3>
+<dl><div><dt>Context</dt><dd>${c.ctx}</dd></div><div><dt>Challenge</dt><dd>${c.ch}</dd></div><div><dt>Approach</dt><dd>${c.ap}</dd></div></dl>
+<div class="st">${c.st.map(n=>`<a href="#${S[n-1].id}">${n}. ${S[n-1].name}</a>`).join('')}</div>
+<div class="res"><div><b>—</b><span>Result 1</span></div><div><b>—</b><span>Result 2</span></div><div><b>—</b><span>Result 3</span></div></div></article>`).join('');
+
+const homeAnchors=["home","about","framework","contact","proof",""];
+function route(){
+  if(document.activeElement&&document.activeElement.closest('.dd'))document.activeElement.blur();
+  const h=location.hash.slice(1);
+  const view=homeAnchors.includes(h)||!document.querySelector(`[data-view="${h}"]`)?"home":h;
+  document.querySelectorAll('[data-view]').forEach(v=>v.classList.toggle('on',v.dataset.view===view));
+  cur=view;requestAnimationFrame(away);
+  if(view==="home"){const el=h&&document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView());else if(!h)scrollTo(0,0);}
+  else if(h!=="contact")scrollTo(0,0);
+}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!RM){
+  document.documentElement.classList.add('anim');
+  const mark=(sel,cls,step,base=0)=>document.querySelectorAll(sel).forEach((e,i)=>{e.classList.add(...cls.split(' '));e.style.transitionDelay=(base+i*step)+'ms'});
+  mark('.hero .kicker,.hero h1,.hero .lead,.hero .ctas','rv',140);
+  mark('.proof .wrap>div','rv',140);
+  mark('.photo','rv l',0);
+  mark('.about h2,.about .lead','rv',120);
+  mark('.exp article','rv r',120,0);
+  mark('#links1','rv',0,700);
+  mark('.fw h2,.fw .lead','rv',120);
+  mark('.road li','rv l',170,200);
+  mark('.loop','rv',0,1100);
+  mark('.cases-teaser h2,.cases-teaser .lead,.cases-teaser .btn','rv',120);
+  mark('footer h2,footer p,#links2,footer .det','rv',120);
+  document.querySelectorAll('[data-view]:not([data-view=home])').forEach(v=>{
+    v.querySelectorAll('.stage-hero h1,.stage-hero .lead,.stage-hero .num,.steps').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i*110)+'ms'});
+    v.querySelectorAll('.items li').forEach((e,i)=>{e.classList.add('rv','l');e.style.transitionDelay=(150+i*110)+'ms'});
+    v.querySelectorAll('.side>div,.case').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(250+i*140)+'ms'});
+  });
+  const ln=document.querySelector('.chart .ln');
+  if(ln){const L=ln.getTotalLength();ln.style.strokeDasharray=L;ln.style.strokeDashoffset=L;}
+  const count=el=>{
+    const f=el.dataset.v,m=f.match(/^([^0-9]*)([0-9]+)(.*)$/);if(!m)return;
+    const pre=m[1],T=+m[2],suf=m[3],D=3200,t0=performance.now();
+    const tick=now=>{const t=Math.min(1,(now-t0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;const v=Math.round(T*e);
+      el.textContent=pre+v+suf;if(t<1)requestAnimationFrame(tick);else el.textContent=f};
+    requestAnimationFrame(tick)};
+  document.querySelectorAll('.proof .wrap>div>div').forEach(el=>{el.dataset.v=el.textContent;el.textContent=el.textContent.replace(/[0-9]+/,'0')});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in');io.unobserve(t);
+    if(t.matches('.proof .wrap>div'))count(t.firstElementChild);
+    if(t.matches('.exp'))t.querySelectorAll('.gl').forEach(g=>g.classList.add('in'));
+    if(t.matches('.chart')&&ln)ln.style.strokeDashoffset=0;}),{threshold:.15});
+  document.querySelectorAll('.rv,.road,.chart,.exp').forEach(e=>io.observe(e));
+}
+let cur="home";
+function away(){document.body.classList.toggle('away',cur!=="home"||scrollY>document.getElementById('home').offsetHeight*.6)}
+addEventListener('scroll',away,{passive:true});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
