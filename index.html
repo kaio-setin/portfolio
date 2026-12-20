@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scale with Proof</title>
-<meta name="claude:search" content="A one-page performance marketing portfolio with a hero, an about section with three areas of expertise and contact buttons, and a five-stage performance framework drawn as a roadmap. Each stage opens its own page with methods, tools and deliverables, plus a cases page. Deep navy bands alternating with white and pale blue, with sky blue accents and serif headings, like a personal landing page or growth marketing playbook.">
+<meta name="claude:search" content="A one-page performance marketing portfolio with a hero, an about section with three areas of expertise and contact buttons, and a five-stage performance framework drawn as a roadmap. Each stage opens its own page with methods, tools and deliverables, plus a cases page and a grid of article cards linking to LinkedIn. Deep navy bands alternating with white and pale blue, with sky blue accents and serif headings, like a personal landing page or growth marketing playbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -63,21 +63,32 @@ nav ul{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:
 .sub a:hover{background:var(--bg)}
 nav ul a:not(.btn){display:block;padding:10px 12px;text-decoration:none;color:var(--soft);font-size:15px;white-space:nowrap;border-radius:8px}
 nav ul a:not(.btn):hover{color:var(--ink)}
-nav .cta{font-size:15px;margin-left:8px}
+nav .cta{font-size:15px;margin-left:8px;white-space:nowrap}
 nav .hm{display:none}
 body.away nav .hm{display:block}
 nav ul a.home-btn{padding:6px 14px;border-radius:999px;background:rgba(143,211,255,.14);color:#fff;font-size:14px;margin-right:8px}
 nav ul a.home-btn:hover,nav ul a.home-btn:focus-visible{background:rgba(143,211,255,.26);color:#fff}
-@media(max-width:720px){nav ul li.hide-s{display:none}}
+@media(max-width:720px){nav ul li.hide-s{display:none}
+body.away nav .logo{display:none}
+body.away nav ul{flex:1}
+nav .hm{margin-right:auto}
+nav .hm .lg{display:none}
+nav .logo{font-size:20px}
+nav ul a:not(.btn){padding:10px 8px}
+nav .cta{margin-left:4px}
+nav ul a.home-btn{margin-right:0}
+.dd{position:static}
+.sub{left:16px;right:16px;width:auto;top:100%}}
 </style>
 <nav class="dark">
   <div class="wrap">
     <a class="logo" href="#home">Scale with Proof<b>.</b></a>
     <ul>
-      <li class="hm"><a class="home-btn" href="#home">← back to home</a></li>
+      <li class="hm"><a class="home-btn" href="#home">← <span class="lg">back to </span>home</a></li>
       <li class="hide-s"><a href="#about">About</a></li>
       <li class="dd"><a href="#framework" aria-haspopup="true">Framework ▾</a><ul class="sub" id="navsub"></ul></li>
       <li class="hide-s"><a href="#cases">Cases</a></li>
+      <li class="hide-s"><a href="#writing">Writing</a></li>
       <li><a class="btn pri cta" href="#contact">contact →</a></li>
     </ul>
   </div>
@@ -102,7 +113,7 @@ nav ul a.home-btn:hover,nav ul a.home-btn:focus-visible{background:rgba(143,211,
 <section class="band hero dark" id="home">
   <div class="wrap">
     <div>
-      <p class="kicker">Kaio Setin · Performance &amp; Growth Marketing</p>
+      <p class="kicker">Kaio Setin Palandi · Performance &amp; Growth Marketing</p>
       <h1>Scale <em>with proof.</em></h1>
       <p class="lead">More new users at a stable cost per acquisition, with high-LTV customers.</p>
       <p class="lead">Growth that scales on real incrementality, proven by lift tests and multi-touch attribution, not by platform-reported numbers.</p>
@@ -222,6 +233,29 @@ nav ul a.home-btn:hover,nav ul a.home-btn:focus-visible{background:rgba(143,211,
     <a class="btn pri" href="#cases">view cases →</a>
   </div>
 </section>
+<style>
+.writing{background:var(--deep)}
+.writing .top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.writing .lead{margin-top:14px}
+.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.arts a{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;text-decoration:none;transition:.25s}
+.arts a:hover,.arts a:focus-visible{border-color:var(--sky);transform:translateY(-3px);box-shadow:0 14px 30px rgba(10,37,64,.08)}
+.arts .tg{font-size:14px;color:var(--sky);font-weight:600;margin-bottom:12px}
+.arts h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.12;margin-bottom:24px}
+.arts .rd{margin-top:auto;font-size:15px;color:var(--soft);display:inline-flex;align-items:center;gap:6px}
+.arts a:hover .rd{color:var(--sky)}
+@media(max-width:960px){.arts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.arts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band writing" id="writing">
+  <div class="wrap">
+    <div class="top">
+      <div><h2>Writing</h2><p class="lead">Articles on growth, measurement and how marketing teams make better decisions.</p></div>
+      <a class="btn pri" href="https://www.linkedin.com/in/kaio-setin/recent-activity/articles/" target="_blank" rel="noopener">all articles on linkedin →</a>
+    </div>
+    <ul class="arts" id="arts"></ul>
+  </div>
+</section>
 </main>
 
 <!-- ================= STAGE PAGES (rendered) ================= -->
@@ -305,7 +339,7 @@ footer :focus-visible{outline-color:var(--ink)}
       <div class="det">kaio.setin@gmail.com<br>+55 11 99212-9653<br>linkedin.com/in/kaio-setin</div>
     </div>
   </div>
-  <div class="wrap bottom" style="display:flex"><span>© 2026 Kaio Setin</span><a href="#home" style="text-decoration:none">Back to top ↑</a></div>
+  <div class="wrap bottom" style="display:flex"><span>© 2026 Kaio Setin Palandi</span><a href="#home" style="text-decoration:none">Back to top ↑</a></div>
 </footer>
 
 <script>
@@ -318,9 +352,9 @@ const ic={
 const contacts=[
   {t:"linkedin",i:"li",h:"https://www.linkedin.com/in/kaio-setin/"},
   {t:"whatsapp",i:"wa",h:"https://wa.me/5511992129653?text="+encodeURIComponent("Hi Kaio, I saw your portfolio and would like to talk.")},
-  {t:"download cv",i:"cv",h:"#contact",cv:1}
+  {t:"download cv",i:"cv",h:"Kaio-Setin-Palandi_Resume.pdf",cv:1}
 ];
-const linkHTML=()=>contacts.map(c=>`<a class="clink" href="${c.h}"${c.h.startsWith('http')?' target="_blank" rel="noopener"':''}${c.cv?' title="Add your CV file to enable this"':''}>${ic[c.i]}${c.t}</a>`).join('');
+const linkHTML=()=>contacts.map(c=>`<a class="clink" href="${c.h}"${c.h.startsWith('http')?' target="_blank" rel="noopener"':''}${c.cv?' download target="_blank" rel="noopener"':''}>${ic[c.i]}${c.t}</a>`).join('');
 document.getElementById('links1').innerHTML=linkHTML();
 document.getElementById('links2').innerHTML=linkHTML();
 
@@ -389,7 +423,16 @@ document.getElementById('cgrid').innerHTML=C.map(c=>`<article class="case"><span
 <div class="st">${c.st.map(n=>`<a href="#${S[n-1].id}">${n}. ${S[n-1].name}</a>`).join('')}</div>
 <div class="res"><div><b>—</b><span>Result 1</span></div><div><b>—</b><span>Result 2</span></div><div><b>—</b><span>Result 3</span></div></div></article>`).join('');
 
-const homeAnchors=["home","about","framework","contact","proof",""];
+const A=[
+ ["Budget & Finance","Marketing Doesn't Have a Budget Problem. It Has a Language Problem.","https://www.linkedin.com/pulse/marketing-doesnt-have-budget-problem-has-language-kaio-setin-oe04f/"],
+ ["Planning","Your Marketing Team Isn't Slow. Your Planning Cycle Is.","https://www.linkedin.com/pulse/your-marketing-team-isnt-slow-planning-cycle-kaio-setin-ava1f/"],
+ ["Unit Economics","Your CAC Looks Healthy. Your Customer Base Probably Isn't.","https://www.linkedin.com/pulse/your-cac-looks-healthy-customer-base-probably-isnt-kaio-setin-akolf/"],
+ ["Customer Data","The Data Your Customer Hands You on a Plate","https://www.linkedin.com/pulse/data-your-customer-hands-you-plate-company-still-doesnt-kaio-setin-uhu1f/"],
+ ["Experimentation","Running A/B Tests Isn't the Same as Having a Testing Culture","https://www.linkedin.com/pulse/running-ab-tests-isnt-same-having-testing-culture-kaio-palandi-wrcyf/"],
+ ["Team Leadership","The 5 Stages Every High-Performing Team Goes Through","https://www.linkedin.com/pulse/5-stages-every-high-performing-team-goes-through-nobody-kaio-palandi-ti0jf/"]
+];
+document.getElementById('arts').innerHTML=A.map(([t,h,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><span class="tg">${t}</span><h3>${h}</h3><span class="rd">read on linkedin ↗</span></a></li>`).join('');
+const homeAnchors=["home","about","framework","writing","contact","proof",""];
 function route(){
   if(document.activeElement&&document.activeElement.closest('.dd'))document.activeElement.blur();
   const h=location.hash.slice(1);
@@ -413,6 +456,8 @@ if(!RM){
   mark('.road li','rv l',170,200);
   mark('.loop','rv',0,1100);
   mark('.cases-teaser h2,.cases-teaser .lead,.cases-teaser .btn','rv',120);
+  mark('.writing h2,.writing .lead,.writing .top .btn','rv',120);
+  mark('.arts li','rv',110,150);
   mark('footer h2,footer p,#links2,footer .det','rv',120);
   document.querySelectorAll('[data-view]:not([data-view=home])').forEach(v=>{
     v.querySelectorAll('.stage-hero h1,.stage-hero .lead,.stage-hero .num,.steps').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i*110)+'ms'});
